@@ -1,0 +1,241 @@
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.wrap{padding:1rem 0;font-family:var(--font-sans)}
+.odx-header{background:#0D0D0D;border-radius:var(--border-radius-lg);padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:12px}
+.odx-logo{font-size:1.8rem;font-weight:700;letter-spacing:-1px;line-height:1}
+.odx-logo .o{color:#FF6A00}.odx-logo .d{color:#FF8C00}.odx-logo .x{color:#FFB41A}
+.odx-tagline{font-size:11px;color:#888;letter-spacing:2.5px;text-transform:uppercase;margin-top:5px}
+.odx-badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{font-size:11px;font-weight:500;padding:3px 10px;border-radius:20px}
+.badge-orange{background:#FF6A0022;color:#FF6A00;border:0.5px solid #FF6A0044}
+.badge-amber{background:#FFB41A22;color:#B87800;border:0.5px solid #FFB41A44}
+.badge-gray{background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-tertiary)}
+.sec-label{font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--color-text-secondary);display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.sec-label::after{content:'';flex:1;height:0.5px;background:var(--color-border-tertiary)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:1.5rem}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:1.5rem}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem}
+.card-orange{border-left:3px solid #FF6A00;border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0}
+.card h3{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.pip{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.pip-o{background:#FF6A00}.pip-a{background:#FFB41A}.pip-g{background:#22c55e}.pip-b{background:#3b82f6}
+.card p,.card li{font-size:13px;color:var(--color-text-secondary);line-height:1.65}
+.card ul{padding-left:14px}
+.card li{margin-bottom:5px}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:1.5rem}
+.kpi{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.75rem 1rem}
+.kpi-lbl{font-size:11px;color:var(--color-text-secondary);margin-bottom:4px}
+.kpi-val{font-size:20px;font-weight:500;color:var(--color-text-primary)}
+.kpi-sub{font-size:11px;color:#FF6A00;margin-top:2px}
+.week-nav{display:flex;border-radius:var(--border-radius-lg);overflow:hidden;margin-bottom:1.5rem;border:0.5px solid var(--color-border-tertiary)}
+.wbtn{flex:1;padding:10px 8px;border:none;cursor:pointer;text-align:center;background:var(--color-background-secondary);transition:background .15s}
+.wbtn.on{background:#FF6A00}
+.wbtn .wn{font-size:12px;font-weight:500;display:block}
+.wbtn .wt{font-size:11px;display:block;margin-top:2px;opacity:.75}
+.wbtn.on .wn,.wbtn.on .wt{color:#fff}
+.wbtn:not(.on) .wn{color:var(--color-text-primary)}
+.wbtn:not(.on) .wt{color:var(--color-text-tertiary)}
+.wc{display:none}.wc.vis{display:block}
+.act{display:flex;gap:10px;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary);align-items:flex-start}
+.act:last-child{border-bottom:none}
+.an{font-size:11px;font-weight:500;color:#FF6A00;min-width:22px;margin-top:1px;flex-shrink:0}
+.at{font-size:13px;color:var(--color-text-primary);line-height:1.5}
+.as{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.funrow{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.funrow:last-child{border-bottom:none}
+.funico{width:32px;height:32px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px}
+.funtext h4{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.funtext p{font-size:12px;color:var(--color-text-secondary);margin-top:3px;line-height:1.55}
+.hook{border-left:3px solid #FF6A00;padding:8px 12px;background:var(--color-background-secondary);margin-bottom:8px;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0}
+.hook .hplat{font-size:11px;color:#FF6A00;font-weight:500;margin-bottom:3px}
+.hook .htxt{font-size:13px;color:var(--color-text-primary);line-height:1.5;font-style:italic}
+.budrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px}
+.budrow:last-child{border-bottom:none}
+.budlbl{color:var(--color-text-secondary);min-width:130px}
+.budbar{flex:1;height:5px;background:var(--color-border-tertiary);border-radius:3px;overflow:hidden}
+.budfill{height:100%;border-radius:3px;background:#FF6A00}
+.budval{font-weight:500;color:var(--color-text-primary);min-width:60px;text-align:right}
+.innov{display:flex;gap:12px;align-items:flex-start;padding:12px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);margin-bottom:10px}
+.innov-ico{font-size:20px;color:#FF6A00;flex-shrink:0;margin-top:2px}
+.innov-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.innov-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.6}
+.content-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:1.5rem}
+.ctag{font-size:11px;padding:2px 8px;border-radius:20px;display:inline-block;margin:2px 2px 2px 0;font-weight:500}
+.ctag-o{background:#FF6A0015;color:#CC5500}.ctag-g{background:#22c55e15;color:#16a34a}.ctag-b{background:#3b82f615;color:#1d4ed8}
+</style>
+
+<div class="wrap">
+<h2 class="sr-only">Stratégie marketing ODX — tableau de bord opérationnel 30 jours</h2>
+
+<div class="odx-header">
+  <div>
+    <div class="odx-logo"><span class="o">O</span><span class="d">D</span><span class="x">X</span></div>
+    <div class="odx-tagline">Orange Digital eXperience · Stratégie 30 jours</div>
+  </div>
+  <div class="odx-badges">
+    <span class="badge badge-orange">Premium positioning</span>
+    <span class="badge badge-amber">Marché marocain</span>
+    <span class="badge badge-gray">Budget optimisé</span>
+    <span class="badge badge-gray">Résultats mesurables</span>
+  </div>
+</div>
+
+<div class="sec-label">Positionnement & proposition de valeur</div>
+<div class="grid2">
+  <div class="card card-orange">
+    <h3><span class="pip pip-o"></span>Proposition de valeur unique</h3>
+    <p style="margin-bottom:10px">ODX n'est pas une agence digitale — c'est un <strong>partenaire de croissance augmenté par l'IA</strong>. Là où les agences classiques livrent des posts, ODX livre des systèmes qui tournent seuls et génèrent des résultats.</p>
+    <span class="ctag ctag-o">Automatisation réelle</span>
+    <span class="ctag ctag-o">ROI mesurable</span>
+    <span class="ctag ctag-o">Tech premium locale</span>
+  </div>
+  <div class="card card-orange">
+    <h3><span class="pip pip-a"></span>Différenciation vs agences classiques</h3>
+    <ul>
+      <li>Les autres vendent du contenu — ODX vend de la <strong>croissance systémique</strong></li>
+      <li>Onboarding en 48h vs 3 semaines chez les concurrents</li>
+      <li>Reporting live avec dashboard client en temps réel</li>
+      <li>Tarif à la performance disponible (skin in the game)</li>
+      <li>Stack IA propriétaire : chatbots, automations, ads IA</li>
+    </ul>
+  </div>
+</div>
+
+<div class="sec-label">Funnel marketing — acquisition → closing</div>
+<div class="card" style="margin-bottom:1.5rem">
+  <div class="funrow">
+    <div class="funico" style="background:#FF6A0015"><i class="ti ti-antenna" aria-hidden="true" style="color:#FF6A00;font-size:16px"></i></div>
+    <div class="funtext">
+      <h4>Acquisition — attirer les bons prospects</h4>
+      <p>Reels & TikTok futuristes quotidiens · Meta Ads (objectif lead) · LinkedIn pour les PME & startups · Groupes Facebook "entrepreneurs Maroc" · Micro-influenceurs tech maroc (échange ou sponsoring)</p>
+    </div>
+  </div>
+  <div class="funrow">
+    <div class="funico" style="background:#FFB41A15"><i class="ti ti-funnel" aria-hidden="true" style="color:#FFB41A;font-size:16px"></i></div>
+    <div class="funtext">
+      <h4>Conversion — convaincre & capturer</h4>
+      <p>Landing page dark/orange avec CTA WhatsApp · Audit digital gratuit de 20 min comme lead magnet · Offre de lancement "Pack Découverte ODX" à prix réduit · Séquence email 5 jours post-inscription</p>
+    </div>
+  </div>
+  <div class="funrow">
+    <div class="funico" style="background:#22c55e15"><i class="ti ti-currency-dollar" aria-hidden="true" style="color:#22c55e;font-size:16px"></i></div>
+    <div class="funtext">
+      <h4>Closing — transformer en client payant</h4>
+      <p>Appel découverte 30 min structuré (script fourni) · Proposition commerciale en 24h max · Urgence réelle : 5 places/mois limitées · Garantie satisfaction 30 jours ou retravail gratuit</p>
+    </div>
+  </div>
+</div>
+
+<div class="sec-label">Plan d'action — 4 semaines</div>
+<div class="week-nav" id="wnav">
+  <button class="wbtn on" onclick="sw(0)"><span class="wn">Semaine 1</span><span class="wt">Fondations</span></button>
+  <button class="wbtn" onclick="sw(1)"><span class="wn">Semaine 2</span><span class="wt">Lancement</span></button>
+  <button class="wbtn" onclick="sw(2)"><span class="wn">Semaine 3</span><span class="wt">Amplification</span></button>
+  <button class="wbtn" onclick="sw(3)"><span class="wn">Semaine 4</span><span class="wt">Closing</span></button>
+</div>
+
+<div class="card" style="margin-bottom:1.5rem">
+  <div class="wc vis" id="w0">
+    <div class="act"><span class="an">01</span><div><div class="at">Créer la landing page dark/orange : headline "Votre agence digitale propulsée par l'IA est au Maroc", CTA WhatsApp direct, 3 témoignages visuels</div><div class="as">Outil : Framer ou Webflow · Domaine propre obligatoire</div></div></div>
+    <div class="act"><span class="an">02</span><div><div class="at">Optimiser tous les profils sociaux avec la charte ODX : bio, couleurs, photo de couverture futuriste, lien landing page</div><div class="as">Instagram · TikTok · LinkedIn · Facebook</div></div></div>
+    <div class="act"><span class="an">03</span><div><div class="at">Publier le Reel de lancement : manifeste visuel ODX en 30 secondes — "Le digital, c'est fini. L'IA, c'est maintenant."</div><div class="as">Montage cinématique noir/orange · Musique tech · Hook puissant</div></div></div>
+    <div class="act"><span class="an">04</span><div><div class="at">Installer le pixel Meta sur la landing page et activer une campagne notoriété 100–150 MAD/jour, ciblage entrepreneurs 25–45 ans Maroc</div></div></div>
+    <div class="act"><span class="an">05</span><div><div class="at">Créer et lancer l'offre "Audit Digital Gratuit ODX" comme lead magnet — formulaire 3 champs max, réponse sous 24h garantie</div></div></div>
+  </div>
+  <div class="wc" id="w1">
+    <div class="act"><span class="an">01</span><div><div class="at">Basculer Meta Ads vers objectif "Leads" avec le formulaire instant — budget 200 MAD/jour, 2 visuels A/B testés simultanément</div><div class="as">Visuel A : résultats chiffrés · Visuel B : transformation before/after</div></div></div>
+    <div class="act"><span class="an">02</span><div><div class="at">Publier 5 contenus cette semaine : 2 Reels éducatifs IA, 1 post storytelling fondateur, 1 étude de cas (réelle ou fictive avec mention), 1 post viral "Ce que font les vraies marques premium"</div></div></div>
+    <div class="act"><span class="an">03</span><div><div class="at">Lancer le LinkedIn Pulse : article "Pourquoi 90% des PME marocaines perdent de l'argent sans automatisation" — 800 mots, CTA audit gratuit</div></div></div>
+    <div class="act"><span class="an">04</span><div><div class="at">Contacter 10 entrepreneurs/startups marocains sur LinkedIn avec un message personnalisé + une observation précise sur leur marketing digital</div></div></div>
+    <div class="act"><span class="an">05</span><div><div class="at">Activer la séquence email automatique : J0 confirmation · J1 tip IA exclusif · J3 étude de cas · J5 proposition commerciale</div><div class="as">Outil : Brevo (gratuit jusqu'à 300 emails/jour)</div></div></div>
+  </div>
+  <div class="wc" id="w2">
+    <div class="act"><span class="an">01</span><div><div class="at">Publier les "stats semaine 2" en toute transparence : nombre d'audits réalisés, résultats clients, chiffres campagnes — la preuve sociale est le meilleur ad</div></div></div>
+    <div class="act"><span class="an">02</span><div><div class="at">Activer le retargeting Meta Ads sur les visiteurs de la landing page non-convertis + les personnes ayant regardé 75%+ des Reels</div><div class="as">Budget dédié : 100 MAD/jour · Message : urgence + offre limitée</div></div></div>
+    <div class="act"><span class="an">03</span><div><div class="at">Démarrer la série "ODX Behind the Scenes" : 3 stories/jour montrant le travail en coulisses — outils IA, résultats en live, équipe</div></div></div>
+    <div class="act"><span class="an">04</span><div><div class="at">Lancer le programme de parrainage : tout client qui recommande ODX reçoit 1 mois de reporting gratuit — communiquer sur tous les réseaux</div></div></div>
+    <div class="act"><span class="an">05</span><div><div class="at">Publier 3 posts LinkedIn ciblant les décideurs : "Ce que votre agence actuelle ne vous dit pas", "L'IA dans le marketing : état des lieux au Maroc", "Notre process en 5 étapes"</div></div></div>
+  </div>
+  <div class="wc" id="w3">
+    <div class="act"><span class="an">01</span><div><div class="at">Lancer l'offre "Sprint de Croissance ODX" : forfait 30 jours à tarif de lancement avec deadline visible sur la landing page (compte à rebours)</div><div class="as">Places limitées à 5 clients ce mois-ci — afficher le compteur public</div></div></div>
+    <div class="act"><span class="an">02</span><div><div class="at">Relancer par WhatsApp tous les prospects qui ont passé l'audit mais n'ont pas signé — message personnalisé avec observation sur leur situation</div></div></div>
+    <div class="act"><span class="an">03</span><div><div class="at">Publier le Reel de résultats : "Voilà ce qu'on a accompli en 30 jours" — données réelles, témoignages vidéo, before/after visuels</div></div></div>
+    <div class="act"><span class="an">04</span><div><div class="at">Augmenter le budget Meta Ads sur les 2 publicités avec le meilleur CPL de la semaine 3 — doubler leur budget, couper les autres</div></div></div>
+    <div class="act"><span class="an">05</span><div><div class="at">Préparer les témoignages clients de ce premier mois pour les intégrer en landing page — ils serviront de carburant au mois suivant</div></div></div>
+  </div>
+</div>
+
+<div class="sec-label">10 idées de contenus viraux — branding ODX</div>
+<div style="margin-bottom:1.5rem">
+  <div class="hook"><div class="hplat">Reel Instagram / TikTok</div><div class="htxt">"Tu penses que l'IA c'est pour les grands groupes ? Voilà ce qu'on a automatisé pour une PME marocaine en 48h."</div></div>
+  <div class="hook"><div class="hplat">LinkedIn — storytelling</div><div class="htxt">"Il m'a dit : je n'ai pas besoin du digital. 6 mois plus tard, son concurrent l'a rattrapé grâce à l'IA. Voilà ce qui s'est passé."</div></div>
+  <div class="hook"><div class="hplat">Reel éducatif — série</div><div class="htxt">"3 outils IA que les agences marocaines n'utilisent pas encore. Le 3ème va te surprendre."</div></div>
+  <div class="hook"><div class="hplat">Post carousel</div><div class="htxt">"Avant ODX vs après ODX : on vous montre les vrais chiffres d'un client e-commerce casablancais."</div></div>
+  <div class="hook"><div class="hplat">TikTok — provocation</div><div class="htxt">"Votre agence digitale actuelle fait ces 5 erreurs — et vous payez pour ça."</div></div>
+  <div class="hook"><div class="hplat">Instagram Stories — poll</div><div class="htxt">"Tu gères tes réseaux toi-même ou tu délègues ? Voilà pourquoi ta réponse change tout pour ton ROI."</div></div>
+  <div class="hook"><div class="hplat">LinkedIn — data post</div><div class="htxt">"87% des PME marocaines n'ont pas de stratégie de contenu documentée. Est-ce que vous en faites partie ?"</div></div>
+  <div class="hook"><div class="hplat">Reel — behind the scenes</div><div class="htxt">"On vous montre comment on crée une campagne Meta Ads complète en moins de 2h avec l'IA."</div></div>
+  <div class="hook"><div class="hplat">Post — preuve sociale</div><div class="htxt">"Ce client nous a contactés avec 200 abonnés. 60 jours après, voilà où il en est."</div></div>
+  <div class="hook"><div class="hplat">Reel — manifeste</div><div class="htxt">"L'ère des agences qui livrent des posts est révolue. ODX livre des systèmes. Voilà la différence."</div></div>
+</div>
+
+<div class="sec-label">Stratégie publicitaire & budget</div>
+<div class="grid2" style="margin-bottom:1rem">
+  <div class="card">
+    <h3><span class="pip pip-o"></span>Répartition budget mensuel — 5 000 MAD</h3>
+    <div class="budrow"><span class="budlbl">Meta Ads — leads</span><div class="budbar"><div class="budfill" style="width:50%"></div></div><span class="budval">2 500 MAD</span></div>
+    <div class="budrow"><span class="budlbl">Meta Ads — retargeting</span><div class="budbar"><div class="budfill" style="width:20%"></div></div><span class="budval">1 000 MAD</span></div>
+    <div class="budrow"><span class="budlbl">LinkedIn Ads</span><div class="budbar"><div class="budfill" style="width:20%"></div></div><span class="budval">1 000 MAD</span></div>
+    <div class="budrow"><span class="budlbl">Micro-influenceurs</span><div class="budbar"><div class="budfill" style="width:10%"></div></div><span class="budval">500 MAD</span></div>
+  </div>
+  <div class="card">
+    <h3><span class="pip pip-a"></span>Types de campagnes à lancer J1</h3>
+    <ul>
+      <li><strong>Campagne 1</strong> — Meta Lead Ads : formulaire instant, ciblage entrepreneurs 28–50 ans, Casablanca/Rabat/Marrakech</li>
+      <li><strong>Campagne 2</strong> — Retargeting pixel : visiteurs landing + engagements Instagram 30j</li>
+      <li><strong>Campagne 3</strong> — LinkedIn Sponsored : article + CTA audit gratuit, ciblage DG/directeurs marketing PME</li>
+    </ul>
+  </div>
+</div>
+
+<div class="sec-label">KPI à suivre — tableau de bord</div>
+<div class="kpi-grid">
+  <div class="kpi"><div class="kpi-lbl">Coût par lead</div><div class="kpi-val">≤80</div><div class="kpi-sub">MAD cible</div></div>
+  <div class="kpi"><div class="kpi-lbl">CTR ads</div><div class="kpi-val">≥2%</div><div class="kpi-sub">Seuil de rentabilité</div></div>
+  <div class="kpi"><div class="kpi-lbl">Leads / mois</div><div class="kpi-val">50+</div><div class="kpi-sub">Objectif minimum</div></div>
+  <div class="kpi"><div class="kpi-lbl">Taux conversion</div><div class="kpi-val">15%</div><div class="kpi-sub">Lead → client</div></div>
+  <div class="kpi"><div class="kpi-lbl">Reach organique</div><div class="kpi-val">10K+</div><div class="kpi-sub">Par semaine</div></div>
+</div>
+
+<div class="sec-label">3 stratégies différenciantes — marché marocain</div>
+<div class="innov">
+  <div class="innov-ico"><i class="ti ti-robot" aria-hidden="true"></i></div>
+  <div>
+    <div class="innov-title">Le "Digital Doctor" — diagnostic public gratuit</div>
+    <div class="innov-desc">Chaque semaine, ODX choisit une PME marocaine sur LinkedIn et publie un audit marketing live en 5 points. La PME reçoit un rapport complet gratuit. ODX gagne de la visibilité massive, de la crédibilité et des prospects entrants. Coût : 0 MAD. Impact : exponentiel.</div>
+  </div>
+</div>
+<div class="innov">
+  <div class="innov-ico"><i class="ti ti-device-tv" aria-hidden="true"></i></div>
+  <div>
+    <div class="innov-title">ODX Live — émission digitale bi-mensuelle</div>
+    <div class="innov-desc">Un live Instagram/LinkedIn de 30 min chaque 2 semaines : "L'IA et le business au Maroc". Invités : entrepreneurs locaux, experts. ODX anime, partage des insights, et place naturellement ses services. Le replay devient du contenu evergreen. Positionnement : media + agence = autorité imbattable.</div>
+  </div>
+</div>
+<div class="innov">
+  <div class="innov-ico"><i class="ti ti-trophy" aria-hidden="true"></i></div>
+  <div>
+    <div class="innov-title">Le "ODX Growth Challenge" — programme 30 jours public</div>
+    <div class="innov-desc">ODX sélectionne 1 startup/PME marocaine et documente sa transformation digitale sur 30 jours en temps réel sur les réseaux. Chaque étape est publiée. La startup gagne de la visibilité, ODX démontre son expertise sur un cas réel. Ce contenu génère plus de leads que n'importe quelle pub payante.</div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function sw(i){
+  document.querySelectorAll('.wbtn').forEach((b,j)=>b.classList.toggle('on',j===i));
+  document.querySelectorAll('.wc').forEach((c,j)=>c.classList.toggle('vis',j===i));
+}
+</script>
